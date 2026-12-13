@@ -1,60 +1,120 @@
-# ExamGen AI - RAG Based Question Paper Generator
+# ExamGen AI: RAG-Based Question Paper Generator
 
-ExamGen AI is a modern, sci-fi themed web application that leverages advanced AI (Groq/Llama-3) to generate expert-quality question papers from any syllabus. It features a robust authentication system, persistent history, interactive verified solving, and a "Big 5" feature pack including rich formatting and branding.
+ExamGen AI is a full-stack Generative AI application that generates customized question papers from uploaded syllabus documents using Retrieval-Augmented Generation (RAG), Large Language Models (LLMs), OCR, and document processing techniques.
 
 ## 🚀 Features
 
-### Core Functionality
--   **AI Generation**: Instantly generate up to **100 questions** based on any syllabus topic.
--   **Structured Outputs**: JSON-based generation ensures perfect formatting for MCQs, Short, and Long answers.
--   **PDF Export**: Download beautifully formatted question papers as PDFs.
+### Core Features
 
-### The "Big 5" Feature Pack
-1.  **Smart Difficulty**: Choose between *Easy*, *Medium*, and *Hard* difficulty levels.
-2.  **Question Types**: specificy *MCQ Only*, *Short Answer*, *Long Answer*, or a *Mix*.
-3.  **Answer Keys**: Toggle "Show Answers" to reveal correct answers and marking schemes.
-4.  **Edit Mode**: Fully editable papers - fix typos or customize questions before exporting.
-5.  **Branding**: Add your **School Name** and **Exam Date** to the PDF header.
+- Generate question papers from syllabus documents.
+- Support for MCQ, Short Answer, Long Answer, and Mixed question formats.
+- Difficulty selection: Easy, Medium, Hard.
+- PDF export functionality.
+- Editable generated question papers.
+- Answer key generation.
 
-### Advanced Tools
--   **Smart Solver**: A dedicated "Solver" page where you can paste any question (or an entire paper) to get detailed AI solutions.
--   **History**: Automatically saves all generated papers. View, reprint, or solve past papers at any time.
--   **Real verification**: Secure Signup/Login with real Email OTP verification (via Brevo).
+### AI Features
 
-### UI/UX
--   **Sci-Fi Aesthetic**: Glassmorphism, particle animations, and a "cool" dark mode interface.
--   **High Contrast**: Accessible input fields and responsive design.
+- Retrieval-Augmented Generation (RAG)
+- LLM-powered question generation
+- OCR-based text extraction from images
+- AI-powered question solving assistant
+
+### File Support
+
+- PDF files
+- DOCX files
+- TXT files
+- Image files (OCR)
+
+### Authentication
+
+- JWT Authentication
+- Email OTP Verification
+- Secure Password Hashing using BCrypt
+
+### Additional Features
+
+- User paper generation history
+- Responsive UI
+- Modern React-based frontend
+- SQLite database integration
 
 ---
 
 ## 🛠️ Tech Stack
 
--   **Frontend**: React.js, Vite, Framer Motion (Animations), Lucide React (Icons), HTML2PDF.
--   **Backend**: Node.js, Express.js.
--   **Database**: SQLite (File-based, zero configuration).
--   **AI Engine**: Groq SDK (Llama-3.3-70b-versatile).
--   **Login**: JWT (JSON Web Tokens), BCrypt (Password Hashing), Brevo (Email OTP).
+### Frontend
+
+- React.js
+- Vite
+- Framer Motion
+- Lucide React
+
+### Backend
+
+- Node.js
+- Express.js
+
+### Database
+
+- SQLite
+
+### AI & Processing
+
+- Groq SDK
+- Retrieval-Augmented Generation (RAG)
+- Tesseract OCR
+- PDF-Parse
+- Mammoth
+
+### Authentication
+
+- JWT
+- BCrypt
+- Brevo Email OTP
 
 ---
 
-### 1. One-Click Installation (Windows)
-Double-click the **`run.bat`** file in the main folder.
-It will automatically:
-- Install all dependencies.
-- Fix port conflicts.
-- Launch the Backend and Frontend servers.
+## 📂 Project Structure
 
-*(Manual setup instructions are below if needed)*
+```text
+ExamGen-AI-RAG-Based-Question-Paper-Generator/
+│
+├── client/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── server/
+│   ├── server.js
+│   ├── package.json
+│   └── settings.example.json
+│
+├── README.md
+└── .gitignore
+```
 
-### 2. Manual Setup
-**Backend:**
+---
+
+## ⚙️ Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/karthik020903/ExamGen-AI-RAG-Based-Question-Paper-Generator.git
+```
+
+### Backend
+
 ```bash
 cd server
 npm install
-npm  run start
+npm start
 ```
 
-**Frontend:**
+### Frontend
+
 ```bash
 cd client
 npm install
@@ -63,55 +123,55 @@ npm run dev
 
 ---
 
-## 📖 Usage Guide
+## 🔑 Configuration
 
-1.  **Login**: Sign up with a real email. Check your inbox for the OTP code to verify and log in.
-2.  **Generator**: 
-    -   Enter your **Syllabus** (e.g., "Physics: Kinematics, Newton's Laws").
-    -   Select **Count**, **Difficulty**, and **Type**.
-    -   Click **Generate**.
-3.  **Paper View**:
-    -   Review the generated questions.
-    -   Click **Edit Paper** to modify text or add School Name.
-    -   Click **PDF** to download.
-    -   Click **Show Answers** to see the key.
-4.  **Solver**: Switch to the "Solver" tab to paste separate doubts or questions for instant AI explanation.
-5.  **History**: Access your previously generated papers effectively.
+Create a `settings.json` file inside the `server` folder:
+
+```json
+{
+  "GROQ_API_KEY": "YOUR_GROQ_API_KEY",
+  "BREVO_API_KEY": "YOUR_BREVO_API_KEY",
+  "JWT_SECRET": "YOUR_SECRET_KEY",
+  "PORT": 3000
+}
+```
+
+---
+
+## 📖 Usage
+
+1. Register/Login using Email OTP.
+2. Upload a syllabus file.
+3. Select difficulty level and question type.
+4. Generate a question paper.
+5. Export the generated paper as PDF.
+6. View previously generated papers from history.
+7. Use the AI Solver for question explanations.
 
 ---
 
 ## 🔌 API Endpoints
 
-| Method | Endpoint | Description | Login Required |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/api/signup` | Create new account | No |
-| `POST` | `/api/login` | Login user | No |
-| `POST` | `/api/verify-otp` | Verify email OTP | No |
-| `POST` | `/api/generate-paper` | Generate Question Paper | **Yes** |
-| `POST` | `/api/solve` | Solve arbitrary text/questions | **Yes** |
-| `GET` | `/api/history` | Get user's past papers | **Yes** |
+| Method | Endpoint | Description |
+|----------|----------|-------------|
+| POST | `/api/signup` | User Registration |
+| POST | `/api/login` | User Login |
+| POST | `/api/verify-otp` | OTP Verification |
+| POST | `/api/generate-paper` | Generate Question Paper |
+| POST | `/api/solve` | AI Question Solver |
+| GET | `/api/history` | Fetch Generated Papers |
 
 ---
 
-## 📂 Project Structure
+## 👨‍💻 Author
 
-```
-suman/
-├── client/                 # React Frontend
-│   ├── src/
-│   │   ├── components/     # UI Components (Login, History, Solver, etc.)
-│   │   ├── App.jsx         # Main Router & State
-│   │   └── index.css       # Global Styles (Glassmorphism)
-│   └── package.json
-│
-├── server/                 # Express Backend
-│   ├── users.db            # SQLite Database (Users & Papers)
-│   ├── server.js           # Main Server Logic
-│   └── settings.json       # Secrets & Configuration
-│
-└── README.md
-```
+**Karthik Thammanaveni**
+
+GitHub:
+https://github.com/karthik020903
 
 ---
 
-*Generated by Antigravity Agent*
+## 📜 License
+
+MIT License
