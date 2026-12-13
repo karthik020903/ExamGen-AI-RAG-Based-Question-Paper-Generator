@@ -1,4 +1,4 @@
-# ExamGen AI - Intelligent Question Paper Generator
+# ExamGen AI - RAG Based Question Paper Generator
 
 ExamGen AI is a modern, sci-fi themed web application that leverages advanced AI (Groq/Llama-3) to generate expert-quality question papers from any syllabus. It features a robust authentication system, persistent history, interactive verified solving, and a "Big 5" feature pack including rich formatting and branding.
 
